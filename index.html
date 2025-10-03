@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Secret Dating — Find Your Match</title>
+  <meta name="description" content="Fast, safe and easy! Find your match with Secret Dating. Sign up and start chatting today." />
+  <meta property="og:title" content="Secret Dating — Find Your Match" />
+  <meta property="og:description" content="Fast, safe and easy! Find your match with Secret Dating." />
+  <meta property="og:image" content="/assets/og-image.jpg" />
+  <meta name="theme-color" content="#FF5A7A" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{--accent:#FF5A7A;--muted:#6B7280;--bg:#0F172A;--card:#0B1220;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,'Helvetica Neue',Arial}
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071026 0%, #07111b 100%);color:#fff}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{height:44px;width:44px;border-radius:8px;object-fit:cover}
+    .nav{display:flex;gap:14px;align-items:center}
+    .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 8px 20px rgba(255,90,122,0.12)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:40px 0}
+    .hero h1{font-size:36px;line-height:1.05;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .cta-row{display:flex;gap:12px;align-items:center}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+
+    .signup input, .signup select{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#fff;margin-bottom:10px}
+    .signup .small{display:flex;gap:8px}
+    .small select{flex:1}
+
+    .mock{border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#081226,#06121b);padding:18px}
+    .avatar-row{display:flex;gap:8px;align-items:center}
+    .avatar{width:54px;height:54px;border-radius:12px;background:linear-gradient(180deg,#22314b,#162033);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .feature h4{margin:8px 0 0}
+
+    footer{margin-top:40px;padding:18px 0;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+
+    @media (max-width:920px){.hero{grid-template-columns:1fr;}.features{grid-template-columns:repeat(2,1fr)}.nav{display:none}}
+    @media (max-width:520px){.features{grid-template-columns:1fr}.hero h1{font-size:28px}.container{padding:16px}}
+
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60}
+    .modal .inner{width:min(900px,94%);background:#000;border-radius:12px;padding:12px}
+    .modal iframe{width:100%;height:520px;border-radius:8px}
+    .modal .close{position:absolute;top:18px;left:18px;background:rgba(255,255,255,0.06);border-radius:8px;padding:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="https://datingsiteaffizer.github.io/Yourmatches/assets/logo.png" alt="Secret Dating Logo" onerror="this.style.display='none'" />
+        <div>
+          <div style="font-weight:700">Secret Dating</div>
+          <div style="font-size:12px;color:var(--muted)">Find your perfect match today</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#features" class="ghost-link">Features</a>
+        <a href="#faq" class="ghost-link">FAQ</a>
+        <a class="btn" id="startBtn">Start Now</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1>Connect with real people near you — fast, safe and easy</h1>
+        <p>Create your profile, like, chat, and find your special someone with Secret Dating. Sign up in just 30 seconds.</p>
+
+        <div class="cta-row">
+          <a class="btn" id="primaryCTA">Start Dating</a>
+          <button class="btn ghost" id="videoBtn">Watch Video</button>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">We keep your data safe — <a href="#privacy">Privacy Policy</a> and <a href="#terms">Terms</a>.</div>
+
+        <div class="card signup" style="margin-top:18px;max-width:520px">
+          <form id="signupForm" onsubmit="return false">
+            <div style="font-weight:700;margin-bottom:8px">Sign up in 30 seconds</div>
+            <input type="text" id="name" placeholder="Your Name" required />
+            <div class="small">
+              <select id="gender" required>
+                <option value="">Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+              <input type="number" id="age" placeholder="Age" min="18" max="100" required />
+            </div>
+            <input type="email" id="email" placeholder="Email (optional)" />
+            <button class="btn" id="formCTA">Join Free</button>
+            <div style="margin-top:8px;font-size:12px;color:var(--muted)">By signing up you agree to our <a href="#terms">Terms</a>.</div>
+          </form>
+        </div>
+
+        <div class="features" id="features">
+          <div class="feature">
+            <strong>Nearby Matches</strong>
+            <div style="color:var(--muted);font-size:13px">Local swiping and filters</div>
+          </div>
+          <div class="feature">
+            <strong>Real Profiles</strong>
+            <div style="color:var(--muted);font-size:13px">Photo verification and simple sign up</div>
+          </div>
+          <div class="feature">
+            <strong>Instant Chat</strong>
+            <div style="color:var(--muted);font-size:13px">Message instantly after a match</div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="card mock">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>
+            <div style="font-weight:700">Live Matches Today</div>
+            <div style="color:var(--muted);font-size:13px">5 new people joined today</div>
+          </div>
+          <div style="text-align:right"><span style="font-weight:700">4.8</span>★ <div style="font-size:12px;color:var(--muted)">Rating</div></div>
+        </div>
+
+        <div class="avatar-row">
+          <div class="avatar">M</div>
+          <div class="avatar">A</div>
+          <div class="avatar">S</div>
+          <div style="flex:1"></div>
+          <div style="font-size:12px;color:var(--muted);text-align:right">Nearby: 2km • Online</div>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted);font-size:13px">Safe Chat • Match Recommendations • Privacy Control</div>
+      </aside>
+    </section>
+
+    <section id="faq" style="margin-top:18px">
+      <h3 style="margin:0 0 8px">Frequently Asked Questions</h3>
+      <div style="color:var(--muted);font-size:14px">
+        <strong>Is it free?</strong>
+        <div>Basic sign up is free; some features may be premium.</div>
+        <strong>Are profiles real?</strong>
+        <div>We verify photos and basic profile details.</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Secret Dating — All Rights Reserved</div>
+      <div style="display:flex;gap:12px;align-items:center">
+        <a href="#privacy" style="font-size:13px;color:var(--muted)">Privacy</a>
+        <a href="#terms" style="font-size:13px;color:var(--muted)">Terms</a>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="videoModal" role="dialog" aria-hidden="true">
+    <div class="inner">
+      <button class="close" aria-label="Close" onclick="toggleModal(false)">X</button>
+      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" title="Promo video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    const AFFILIATE_URL = 'https://datingsiteaffizer.github.io/Yourmatches/'; // Your redirect link
+
+    document.getElementById('formCTA').addEventListener('click', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value || '';
+      const age = document.getElementById('age').value || '';
+      const gender = document.getElementById('gender').value || '';
+      const url = new URL(AFFILIATE_URL);
+      if(name) url.searchParams.set('name', name);
+      if(age) url.searchParams.set('age', age);
+      if(gender) url.searchParams.set('gender', gender);
+
+      if(!gender || !age){
+        alert('Please select gender and age');
+        return;
+      }
+      window.location.href = url.toString();
+    });
+
+    document.getElementById('primaryCTA').addEventListener('click', ()=>{
+      window.location.href = AFFILIATE_URL;
+    });
+    document.getElementById('startBtn').addEventListener('click', ()=>{
+      window.location.href = AFFILIATE_URL;
+    });
+
+    const modal = document.getElementById('videoModal');
+    function toggleModal(show = true){
+      modal.style.display = show ? 'flex' : 'none';
+      modal.setAttribute('aria-hidden', !show);
+    }
+    window.toggleModal = toggleModal;
+    document.getElementById('videoBtn').addEventListener('click', ()=> toggleModal(true));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') toggleModal(false);
+    });
+  </script>
+</body>
+</html>
